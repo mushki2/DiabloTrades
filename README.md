@@ -1,2 +1,1 @@
-# DiabloTrades
-Best trader
+# MUSHKINVESTOR™ 2025
