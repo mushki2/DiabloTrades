@@ -3,3 +3,4 @@ aiohttp
 python-binance
 Flask
 numpy
+python-dotenv

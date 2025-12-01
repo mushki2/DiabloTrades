@@ -30,19 +30,22 @@ import traceback
 from threading import Thread
 from datetime import datetime, timedelta
 from flask import Flask, request, jsonify
+from dotenv import load_dotenv
+
+load_dotenv()
 
 # --- Load secrets from config.py or environment variables (secure) ---
 try:
     import config
     BOT_TOKEN = getattr(config, "BOT_TOKEN", None) or os.environ.get("BOT_TOKEN")
-    ADMIN_ID = getattr(config, "ADMIN_ID", None) or int(os.environ.get("ADMIN_ID", "5250200682"))
+    ADMIN_ID = getattr(config, "ADMIN_ID", None) or int(os.environ.get("ADMIN_ID"))
     PAYPAL_CLIENT_ID = getattr(config, "PAYPAL_CLIENT_ID", None) or os.environ.get("PAYPAL_CLIENT_ID")
     PAYPAL_SECRET = getattr(config, "PAYPAL_SECRET", None) or os.environ.get("PAYPAL_SECRET")
-    ADMIN_BINANCE_KEY = getattr(config, "ADMIN_BINANCE_KEY", None)
-    ADMIN_BINANCE_SECRET = getattr(config, "ADMIN_BINANCE_SECRET", None)
-except Exception:
+    ADMIN_BINANCE_KEY = getattr(config, "ADMIN_BINANCE_KEY", None) or os.environ.get("ADMIN_BINANCE_KEY")
+    ADMIN_BINANCE_SECRET = getattr(config, "ADMIN_BINANCE_SECRET", None) or os.environ.get("ADMIN_BINANCE_SECRET")
+except ImportError:
     BOT_TOKEN = os.environ.get("BOT_TOKEN")
-    ADMIN_ID = int(os.environ.get("ADMIN_ID", "5250200682"))
+    ADMIN_ID = int(os.environ.get("ADMIN_ID"))
     PAYPAL_CLIENT_ID = os.environ.get("PAYPAL_CLIENT_ID")
     PAYPAL_SECRET = os.environ.get("PAYPAL_SECRET")
     ADMIN_BINANCE_KEY = os.environ.get("ADMIN_BINANCE_KEY")
